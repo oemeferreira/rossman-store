@@ -83,6 +83,14 @@ python handler.py
 
 Sobe em `http://localhost:5000`. O endpoint aceita `POST` em `/rossmann/predict` com os registros da loja em JSON.
 
+A instância publicada responde no mesmo formato:
+
+```bash
+curl -X POST https://rossmann-model-gqbf.onrender.com/rossmann/predict \
+  -H 'Content-Type: application/json' \
+  -d '{}'
+```
+
 ### Bot do Telegram
 
 O bot **exige** a variável de ambiente `TELEGRAM_TOKEN`, obtida com o [@BotFather](https://t.me/botfather). O token nunca deve ser escrito no código: este repositório é público.
@@ -120,4 +128,4 @@ Python · Pandas · NumPy · Scikit-learn · XGBoost · LightGBM · Boruta · Fl
 
 - Os dados são do [desafio Rossmann Store Sales](https://www.kaggle.com/c/rossmann-store-sales) do Kaggle. Nenhum número aqui representa operação real de empresa.
 - O projeto nasceu do curso **Data Science em Produção**, da Comunidade DS.
-- A API estava publicada em uma instância gratuita do Render que não responde mais. Suba localmente pelas instruções acima, ou publique a sua e aponte o bot com `PREDICT_URL`.
+- A API está publicada no Render, em plano gratuito. A instância hiberna após um período sem uso, então **a primeira chamada pode levar cerca de um minuto** para responder enquanto o serviço sobe. As seguintes são imediatas.
