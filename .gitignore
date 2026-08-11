@@ -1,1 +1,21 @@
+# Credenciais: nunca versionar.
+# O token do bot do Telegram vem da variavel TELEGRAM_TOKEN.
+.env
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
 .python-version
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Sistema operacional
+.DS_Store
+Thumbs.db

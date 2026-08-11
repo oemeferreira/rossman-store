@@ -1,18 +1,9 @@
+# Dependencias de execucao do bot do Telegram.
+#
+# O bot nao carrega modelo: ele le o CSV, chama a API de previsao por HTTP e
+# devolve a resposta no chat. Por isso nao precisa de xgboost nem
+# scikit-learn, que a versao anterior deste arquivo trazia.
 
 Flask==3.0.0
-inflection==0.5.1
-ipykernel==6.28.0
-ipython==8.19.0
-matplotlib==3.8.2
-matplotlib-inline==0.1.6
-numpy==1.26.2
 pandas==2.1.4
-python-dateutil==2.8.2
 requests==2.31.0
-scikit-learn==1.3.2
-scikit-optimize==0.9.0
-scipy==1.11.4
-seaborn==0.13.0
-tabulate==0.9.0
-xgboost==2.0.3
-

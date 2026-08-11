@@ -6,22 +6,30 @@ import pandas as pd
 from flask import Flask, request, Response
 
 # constants
-TOKEN = '6799066954:AAGeiy1_9X3Yi2zi99M22MMSMJMwJ-d77xk'
-
-## Info about the Bot
-#https://api.telegram.org/bot6799066954:AAGeiy1_9X3Yi2zi99M22MMSMJMwJ-d77xk/getMe
 #
-## get updates
-#https://api.telegram.org/bot6799066954:AAGeiy1_9X3Yi2zi99M22MMSMJMwJ-d77xk/getUpdates
-
-## Webhook
-#https://api.telegram.org/bot6799066954:AAGeiy1_9X3Yi2zi99M22MMSMJMwJ-d77xk/setWebhook?url=https://meigarom-c4hh.localhost.run
-
-## Webhook Heroku
-#https://api.telegram.org/bot6799066954:AAGeiy1_9X3Yi2zi99M22MMSMJMwJ-d77xk/setWebhook?url=https://rossmann-bot.herokuapp.com
+# O token do bot vem do ambiente. Nunca escreva o valor aqui: este arquivo
+# fica em repositorio publico e existem varredores que procuram exatamente
+# esse padrao no GitHub.
 #
-## send message
-#https://api.telegram.org/bot6799066954:AAGeiy1_9X3Yi2zi99M22MMSMJMwJ-d77xk/sendMessage?chat_id=449124440&text=Hi Meigarom, I am doing good, tks!
+#   export TELEGRAM_TOKEN='...'   (Linux/macOS)
+#   $env:TELEGRAM_TOKEN='...'     (PowerShell)
+TOKEN = os.environ.get( 'TELEGRAM_TOKEN' )
+
+if not TOKEN:
+    raise RuntimeError(
+        'Defina a variavel de ambiente TELEGRAM_TOKEN com o token do bot. '
+        'Pegue o valor com o @BotFather no Telegram.' )
+
+# Endereco da API de previsao. Trocavel sem editar o codigo.
+PREDICT_URL = os.environ.get(
+    'PREDICT_URL', 'https://rossmann-model-gqbf.onrender.com/rossmann/predict' )
+
+## Chamadas uteis da API do Telegram, para referencia. Substitua <TOKEN> pelo
+## valor da variavel de ambiente ao usar no navegador ou no curl.
+#
+#  informacoes do bot   https://api.telegram.org/bot<TOKEN>/getMe
+#  mensagens recebidas  https://api.telegram.org/bot<TOKEN>/getUpdates
+#  registrar webhook    https://api.telegram.org/bot<TOKEN>/setWebhook?url=<URL_PUBLICA>
 #
 def send_message( chat_id, text ):
     url = 'https://api.telegram.org/bot{}/'.format( TOKEN ) 
@@ -61,7 +69,7 @@ def load_dataset( store_id ):
 
 def predict( data ):
     # API Call
-    url = 'https://rossmann-model-gqbf.onrender.com/rossmann/predict'
+    url = PREDICT_URL
     header = {'Content-type': 'application/json' }
     data = data
 
