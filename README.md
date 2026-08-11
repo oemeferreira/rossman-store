@@ -67,7 +67,11 @@ webapp/                  API de previsao (deploy)
   parameter/             scalers e encoders ajustados no treino
 rossmann-telegram-api/   bot do Telegram
 data/                    dados brutos
+model/                   saida do notebook m10
+parameter/               saida dos notebooks m05 a m09
 ```
+
+As pastas `model/` e `parameter/` na raiz são **destino de escrita dos notebooks**: os `pickle.dump` do treino gravam ali. Os artefatos que a API carrega ficam versionados dentro de `webapp/`, para que o deploy não dependa de rodar notebook.
 
 ---
 
