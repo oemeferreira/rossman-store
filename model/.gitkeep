@@ -1,0 +1,2 @@
+﻿# Diretorio de saida do notebook m10 (pickle.dump do modelo treinado).
+# O modelo publicado fica em webapp/model/.
